@@ -1,0 +1,12 @@
+{
+  "name": "map-marker-project",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "dev": "pnpm --recursive --parallel --if-present run dev",
+    "build": "pnpm --recursive --if-present run build",
+    "lint": "pnpm --recursive --if-present run lint",
+    "format": "pnpm --recursive --if-present run format"
+  }
+}

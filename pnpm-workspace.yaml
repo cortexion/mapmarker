@@ -1,0 +1,10 @@
+packages:
+  - packages/apps/api
+  - packages/apps/web
+
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+
+overrides:
+  "@nestjs/schematics": 12.0.13

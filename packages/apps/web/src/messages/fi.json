@@ -1,0 +1,82 @@
+{
+  "Metadata": {
+    "title": "Fieldmark — Karttoja jaettavaksi",
+    "description": "Luo karttoja sinulle tärkeistä paikoista ja löydä muiden suosikkeja."
+  },
+  "LanguageSwitcher": {
+    "label": "Valitse kieli",
+    "fi": "Suomi",
+    "en": "Englanti"
+  },
+  "HomePage": {
+    "badge": "Jaetut kartat",
+    "title": "Karttasi",
+    "intro": "Luo kartta, lisää merkkejä ja jaa linkki.",
+    "emptyTitle": "Ei vielä karttoja.",
+    "emptyDescription": "Karttoja ei ole vielä selattavissa.",
+    "mapsLoading": "Ladataan karttoja…",
+    "mapsError": "Karttojen lataaminen epäonnistui.",
+    "mapsForbidden": "Sinulla ei ole oikeutta katsella karttoja.",
+    "mapsRetry": "Yritä uudelleen",
+    "mapSummary": "{count, plural, one {# merkki} other {# merkkiä}} · {slug}"
+  },
+  "MapPage": {
+    "backToMaps": "Takaisin karttoihin",
+    "loading": "Ladataan karttaa…",
+    "loadError": "Kartan lataaminen epäonnistui.",
+    "viewForbidden": "Sinulla ei ole oikeutta katsella tätä karttaa.",
+    "operationForbidden": "Sinulla ei ole oikeutta tehdä tätä muutosta.",
+    "retry": "Yritä uudelleen",
+    "emptyMarkers": "Tällä kartalla ei ole vielä paikkoja.",
+    "mapLabel": "Interaktiivinen kartta: {name}",
+    "markerCount": "{count, plural, one {# paikka} other {# paikkaa}}",
+    "addMarker": "Lisää paikka",
+    "deleteMap": "Poista kartta",
+    "deletingMap": "Poistetaan karttaa…",
+    "confirmDeleteMap": "Poistetaanko kartta ”{name}” ja kaikki sen paikat? Tätä ei voi kumota.",
+    "markerListTitle": "Kartan paikat",
+    "markerListIntro": "Valitse merkki kartalta tai muokkaa sen tietoja alla.",
+    "newMarkerTitle": "Lisää paikka",
+    "newMarkerIntro": "Lisää nimetty sijainti tälle kartalle.",
+    "markerNameLabel": "Nimi",
+    "latitudeLabel": "Leveysaste",
+    "longitudeLabel": "Pituusaste",
+    "coordinates": "{lat}, {lng}",
+    "markerCreatedAt": "Lisätty {date}",
+    "createMarker": "Lisää paikka",
+    "creatingMarker": "Lisätään paikkaa…",
+    "editMarker": "Muokkaa",
+    "saveMarker": "Tallenna muutokset",
+    "savingMarker": "Tallennetaan…",
+    "cancel": "Peruuta",
+    "deleteMarker": "Poista",
+    "deletingMarker": "Poistetaan…",
+    "confirmDeleteMarker": "Poistetaanko ”{name}”? Tätä ei voi kumota.",
+    "pickOnMap": "Valitse piste kartalta",
+    "cancelPick": "Peruuta karttavalinta",
+    "pickLocationInstructions": "Aseta paikan koordinaatit napsauttamalla karttaa.",
+    "locationPicked": "Koordinaatit valittu kartalta.",
+    "invalidMarker": "Anna nimi ja kelvolliset koordinaatit (leveysaste −90–90, pituusaste −180–180).",
+    "operationError": "Muutoksen tekeminen epäonnistui.",
+    "refreshError": "Muutos tallennettiin, mutta kartan uusinta tietoa ei voitu ladata. Päivitä sivu tarkistaaksesi tilanteen.",
+    "markerCreated": "Paikka lisätty.",
+    "markerUpdated": "Paikka päivitetty.",
+    "markerDeleted": "Paikka poistettu."
+  },
+  "MapForm": {
+    "listingNameLabel": "Uuden kartan nimi",
+    "listingNamePlaceholder": "Baltian matka, kahvilat…",
+    "nameRequired": "Anna kartan nimi.",
+    "regionLabel": "Alue",
+    "createForbidden": "Sinulla ei ole oikeutta luoda karttaa.",
+    "submit": "Luo kartta",
+    "creating": "Luodaan karttaa…",
+    "createError": "Kartan luominen epäonnistui."
+  },
+  "Regions": {
+    "finland": "Suomi",
+    "nordic": "Pohjoismaat",
+    "usa": "Yhdysvallat",
+    "australiaNz": "Australia ja Uusi-Seelanti"
+  }
+}

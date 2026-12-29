@@ -1,0 +1,82 @@
+{
+  "Metadata": {
+    "title": "Fieldmark — Maps made for sharing",
+    "description": "Create and explore thoughtful maps of the places that matter."
+  },
+  "LanguageSwitcher": {
+    "label": "Choose language",
+    "fi": "Suomi",
+    "en": "English"
+  },
+  "HomePage": {
+    "badge": "Shared maps",
+    "title": "Your maps",
+    "intro": "Create a map, add markers and share a link.",
+    "emptyTitle": "No maps yet.",
+    "emptyDescription": "There are no maps to explore yet.",
+    "mapsLoading": "Loading maps…",
+    "mapsError": "Maps could not be loaded.",
+    "mapsForbidden": "You don't have permission to view the maps.",
+    "mapsRetry": "Try again",
+    "mapSummary": "{count, plural, one {# marker} other {# markers}} · {slug}"
+  },
+  "MapPage": {
+    "backToMaps": "Back to maps",
+    "loading": "Loading map details…",
+    "loadError": "Map details could not be loaded.",
+    "viewForbidden": "You don't have permission to view this map.",
+    "operationForbidden": "You don't have permission to make this change.",
+    "retry": "Try again",
+    "emptyMarkers": "This map does not have any places yet.",
+    "mapLabel": "Interactive map of {name}",
+    "markerCount": "{count, plural, one {# place} other {# places}}",
+    "addMarker": "Add a place",
+    "deleteMap": "Delete map",
+    "deletingMap": "Deleting map…",
+    "confirmDeleteMap": "Delete “{name}” and all its places? This cannot be undone.",
+    "markerListTitle": "Places on this map",
+    "markerListIntro": "Select a marker on the map or edit its details below.",
+    "newMarkerTitle": "Add a place",
+    "newMarkerIntro": "Add a named location to this map.",
+    "markerNameLabel": "Name",
+    "latitudeLabel": "Latitude",
+    "longitudeLabel": "Longitude",
+    "coordinates": "{lat}, {lng}",
+    "markerCreatedAt": "Added {date}",
+    "createMarker": "Add place",
+    "creatingMarker": "Adding place…",
+    "editMarker": "Edit",
+    "saveMarker": "Save changes",
+    "savingMarker": "Saving…",
+    "cancel": "Cancel",
+    "deleteMarker": "Delete",
+    "deletingMarker": "Deleting…",
+    "confirmDeleteMarker": "Delete “{name}”? This cannot be undone.",
+    "pickOnMap": "Choose a point on the map",
+    "cancelPick": "Cancel map selection",
+    "pickLocationInstructions": "Click the map to set the place coordinates.",
+    "locationPicked": "Coordinates selected from the map.",
+    "invalidMarker": "Enter a name and valid coordinates (latitude −90 to 90, longitude −180 to 180).",
+    "operationError": "The requested change could not be completed.",
+    "refreshError": "The change was saved, but the latest map data could not be loaded. Refresh the page to check the current state.",
+    "markerCreated": "Place added.",
+    "markerUpdated": "Place updated.",
+    "markerDeleted": "Place deleted."
+  },
+  "MapForm": {
+    "listingNameLabel": "New map name",
+    "listingNamePlaceholder": "Baltic trip, cafés...",
+    "nameRequired": "Enter a map name.",
+    "regionLabel": "Region",
+    "createForbidden": "You don't have permission to create a map.",
+    "submit": "Create map",
+    "creating": "Creating map…",
+    "createError": "The map could not be created."
+  },
+  "Regions": {
+    "finland": "Finland",
+    "nordic": "Nordic countries",
+    "usa": "United States",
+    "australiaNz": "Australia and New Zealand"
+  }
+}

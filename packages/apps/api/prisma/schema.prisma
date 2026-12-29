@@ -1,0 +1,39 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Map {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  creatorIP String
+  region    String    @default("finland")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  markers   Marker[]
+
+  @@index([creatorIP])
+  @@index([region, deletedAt])
+  @@index([createdAt])
+}
+
+model Marker {
+  id        String   @id @default(cuid())
+  name      String
+  lat       Float
+  lng       Float
+  creatorIP String
+  createdAt DateTime @default(now())
+  mapId     String
+  map       Map      @relation(fields: [mapId], references: [id], onDelete: Cascade)
+
+  @@index([mapId, createdAt])
+  @@index([creatorIP])
+}
