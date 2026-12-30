@@ -3,7 +3,11 @@
 Map Marker is a bilingual, full-stack application for creating and sharing
 interactive maps. Visitors can browse maps without signing in, add places, and
 manage maps or markers when the API confirms that their client IP has the
-required permissions.
+required permissions. This application has these regions:
+- Finland
+- The Nordic countries
+- The United States
+- Australia and New Zealand
 
 ## Technology
 
