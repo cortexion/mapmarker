@@ -186,6 +186,53 @@ automated test suite. `pnpm build` runs Next.js production compilation, which
 also performs its TypeScript check. The API Nest build performs its TypeScript
 compilation. Prisma validation and generation commands are documented above.
 
+## Deploy on Render
+
+The repository pins Node `22.12.0` in `.node-version`, which is supported by
+Prisma 7. The root package also declares compatible Node 22 and 24 ranges. Leave
+Render's `NODE_VERSION` unset or set it to `22.12.0`. pnpm allows the native
+install scripts required by Prisma, Next.js/SWC, and Parcel's watcher through
+`pnpm-workspace.yaml`.
+
+Create a Render Postgres database and two **Web Services**, all in the same
+region. Set each service's root directory to the repository root to make the
+workspace manifest and lockfile available.
+
+**API service**
+
+- Build command:
+
+  ```sh
+  pnpm install --frozen-lockfile && pnpm --filter @map-marker/api build
+  ```
+
+- Start command: `pnpm --filter @map-marker/api start:prod`
+- Set `DATABASE_URL` to the Render database's internal URL,
+  `CORS_ORIGIN` to the exact public web-service origin, and `TRUST_PROXY` only
+  if trusted proxy ranges have been verified. Render supplies `PORT`.
+- For a new, empty Render database, use pre-deploy command
+  `pnpm --filter @map-marker/api prisma:migrate:deploy`.
+
+Do not run the initial migration against a database with existing tables or
+unmatched migration history before safely reconciling and baselining it.
+
+**Web service**
+
+- Build command:
+
+  ```sh
+  pnpm install --frozen-lockfile && pnpm --filter @map-marker/web build
+  ```
+
+- Start command:
+  `pnpm --filter @map-marker/web exec next start --hostname 0.0.0.0 --port "$PORT"`
+- Set `NEXT_PUBLIC_API_URL` before the build to
+  `https://<api-service>.onrender.com`, without an `/api` path.
+
+Use the actual service origins. Never commit `.env` files or put secrets in
+source control. Ownership is IP-based, not account-based; review trusted-proxy
+handling before relying on IP ownership in a public deployment.
+
 ## API overview
 
 All API routes are under `/maps`:
