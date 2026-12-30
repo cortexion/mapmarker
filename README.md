@@ -69,7 +69,7 @@ The API configuration is in `packages/apps/api/.env`:
 | `DATABASE_URL` | PostgreSQL connection used by Prisma | `postgresql://USER:PASSWORD@localhost:5432/map_marker?schema=public` |
 | `PORT` | API listening port | `3001` |
 | `TRUST_PROXY` | Comma-separated trusted proxy IPs or specific CIDR ranges | Empty (forwarded headers are ignored) |
-| `CORS_ORIGIN` | Single allowed browser origin | `http://localhost:3000` |
+| `CORS_ORIGIN` | Comma-separated exact allowed browser origins | `http://localhost:3000` |
 
 The web configuration is in `packages/apps/web/.env.local`:
 
@@ -208,8 +208,10 @@ workspace manifest and lockfile available.
 
 - Start command: `pnpm --filter @map-marker/api start:prod`
 - Set `DATABASE_URL` to the Render database's internal URL,
-  `CORS_ORIGIN` to the exact public web-service origin, and `TRUST_PROXY` only
-  if trusted proxy ranges have been verified. Render supplies `PORT`.
+  `CORS_ORIGIN` to the exact public web-service origin (scheme and hostname,
+  no trailing slash), and `TRUST_PROXY` only if trusted proxy ranges have been
+  verified. Render supplies `PORT`. `WEB_ORIGIN` is accepted as a legacy
+  fallback if `CORS_ORIGIN` is unset.
 - For a new, empty Render database, use pre-deploy command
   `pnpm --filter @map-marker/api prisma:migrate:deploy`.
 

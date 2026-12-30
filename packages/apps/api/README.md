@@ -37,7 +37,10 @@ client, and `X-Real-IP` is accepted only from a trusted proxy.
 Use the response DTO serializers for map and marker responses. They omit
 `creatorIP`, including nested markers, and expose only `enableDeletion` and
 `canModify` permission flags. Error responses are generic and omit exception
-details. `CORS_ORIGIN` defaults to `http://localhost:3000`.
+details. `CORS_ORIGIN` defaults to `http://localhost:3000` and accepts a
+comma-separated list of exact frontend origins, for example
+`http://localhost:3000,https://mapmarker-web.onrender.com`. `WEB_ORIGIN` is
+accepted as a legacy fallback when `CORS_ORIGIN` is unset.
 
 ## Maps REST API
 

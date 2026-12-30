@@ -5,6 +5,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../dist/app.module.js';
 import { PrivacyExceptionFilter } from '../dist/common/filters/privacy-exception.filter.js';
+import { parseCorsOrigins } from '../dist/config/configuration.js';
 import { PrismaService } from '../dist/prisma/prisma.service.js';
 import { nanoid } from 'nanoid';
 
@@ -18,6 +19,11 @@ test('Maps REST endpoints validate input, enforce IP ownership, and omit creator
     .useValue(prisma)
     .compile();
   const app = moduleRef.createNestApplication();
+  app.enableCors({
+    origin: parseCorsOrigins(
+      'http://localhost:3000,https://mapmarker-web.onrender.com',
+    ),
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -38,6 +44,22 @@ test('Maps REST endpoints validate input, enforce IP ownership, and omit creator
   });
 
   const api = request(app.getHttpServer());
+  const allowedPreflight = await api
+    .options('/maps')
+    .set('Origin', 'https://mapmarker-web.onrender.com')
+    .set('Access-Control-Request-Method', 'GET');
+  assert.equal(allowedPreflight.status, 204);
+  assert.equal(
+    allowedPreflight.headers['access-control-allow-origin'],
+    'https://mapmarker-web.onrender.com',
+  );
+
+  const disallowedPreflight = await api
+    .options('/maps')
+    .set('Origin', 'https://unlisted.example')
+    .set('Access-Control-Request-Method', 'GET');
+  assert.equal(disallowedPreflight.headers['access-control-allow-origin'], undefined);
+
   const mapOwner = '198.51.100.10';
   const markerOwner = '198.51.100.20';
   const markerOwnerTwo = '198.51.100.21';
