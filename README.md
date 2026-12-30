@@ -142,6 +142,8 @@ database containing data as a shortcut.
 Map deletion through the API sets `deletedAt` and preserves its markers.
 Markers are physically deleted only through the marker-delete operation.
 
+One good example provider to use is neon.tech (used by this project).
+
 ## Run the application
 
 With PostgreSQL running, the API environment configured, and the migrations
